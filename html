@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HydrusTech</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,Arial,sans-serif}
+body{min-height:100vh;background:#061826;color:white;overflow-x:hidden}
+.hidden{display:none!important}
+
+/* LOGIN */
+#loginPage{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:25px;
+  background:radial-gradient(circle at 20% 20%,#4fffe0,transparent 30%),
+             radial-gradient(circle at 80% 80%,#1665ff,transparent 30%),
+             linear-gradient(135deg,#00111f,#061826,#0a2240);
+}
+.login-card{
+  width:100%;max-width:460px;padding:42px;border-radius:34px;
+  background:rgba(255,255,255,.12);backdrop-filter:blur(22px);
+  border:1px solid rgba(255,255,255,.25);box-shadow:0 35px 90px rgba(0,0,0,.5);
+  text-align:center;animation:rise .8s ease;
+}
+@keyframes rise{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+.login-card h1{font-size:48px;background:linear-gradient(90deg,#fff,#83ffe4,#6bcfff);-webkit-background-clip:text;color:transparent}
+.login-card p{color:#dffaff;line-height:1.6;margin:15px 0 24px}
+.login-card input{
+  width:100%;padding:15px 18px;margin:9px 0;border:none;border-radius:18px;font-size:15px;outline:none
+}
+.login-card button{
+  width:100%;margin-top:16px;padding:15px;border:none;border-radius:18px;font-weight:800;font-size:17px;
+  background:linear-gradient(135deg,#7fffd4,#4cc9f0);cursor:pointer;box-shadow:0 15px 35px rgba(76,201,240,.35)
+}
+
+/* HOME */
+#homePage{min-height:100vh;padding:28px;background:
+ radial-gradient(circle at top left,rgba(52,255,219,.25),transparent 28%),
+ radial-gradient(circle at bottom right,rgba(36,99,235,.25),transparent 28%),
+ linear-gradient(135deg,#061826,#081225 60%,#02040a)}
+.nav{
+  display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-radius:26px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(18px)
+}
+.logo{font-size:28px;font-weight:900}
+.logout{border:none;border-radius:14px;padding:10px 16px;background:rgba(255,255,255,.15);color:white;cursor:pointer}
+.hero{text-align:center;margin:48px auto 30px;max-width:950px}
+.badge{display:inline-block;padding:10px 18px;border-radius:999px;background:rgba(127,255,212,.13);border:1px solid rgba(127,255,212,.35);color:#a8ffef;font-weight:800}
+.hero h1{font-size:clamp(44px,7vw,86px);line-height:1;margin:18px 0;background:linear-gradient(90deg,#fff,#7fffd4,#4cc9f0);-webkit-background-clip:text;color:transparent}
+.hero p{font-size:19px;color:#d9fbff;line-height:1.6}
+
+.grid{max-width:1180px;margin:35px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:23px}
+.card{
+  min-height:220px;padding:28px;border-radius:32px;background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.06));
+  border:1px solid rgba(255,255,255,.18);box-shadow:0 25px 65px rgba(0,0,0,.28);cursor:pointer;transition:.3s;position:relative;overflow:hidden
+}
+.card:before{content:"";position:absolute;width:170px;height:170px;border-radius:50%;right:-55px;top:-55px;background:rgba(127,255,212,.18)}
+.card:hover{transform:translateY(-10px) scale(1.02);border-color:#7fffd4}
+.card .icon{font-size:44px;margin-bottom:20px}
+.card h2{font-size:23px;margin-bottom:10px;position:relative}
+.card p{color:#defcff;line-height:1.5;position:relative}
+
+.panel{
+  display:none;max-width:1150px;margin:34px auto;padding:34px;border-radius:32px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.17);backdrop-filter:blur(20px);
+  box-shadow:0 22px 60px rgba(0,0,0,.25)
+}
+.panel h2{font-size:34px;color:#8fffe8;margin-bottom:16px}
+.panel p,.panel li{color:#e9fcff;line-height:1.75;font-size:16px}
+.panel ul{margin-left:22px;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-top:22px}
+.stat{padding:20px;border-radius:22px;background:rgba(255,255,255,.12);text-align:center}
+.stat strong{font-size:33px;color:#7fffd4}
+.chartBox{margin-top:25px;background:rgba(0,0,0,.25);padding:20px;border-radius:24px}
+table{width:100%;border-collapse:collapse;margin-top:20px;overflow:hidden;border-radius:20px}
+th,td{padding:12px;border-bottom:1px solid rgba(255,255,255,.14);text-align:center}
+th{background:rgba(127,255,212,.18);color:#aaffef}
+
+/* MAP */
+.mapWrap{display:grid;grid-template-columns:1fr 320px;gap:22px;margin-top:24px}
+.caMap{background:rgba(0,0,0,.23);border-radius:26px;padding:24px;min-height:420px}
+.region{
+  padding:18px;border-radius:20px;margin-bottom:12px;cursor:pointer;color:#04111f;font-weight:900;transition:.25s
+}
+.region:hover{transform:translateX(6px)}
+.safe{background:linear-gradient(135deg,#80ffdb,#57cc99)}
+.watch{background:linear-gradient(135deg,#ffe66d,#ffb703)}
+.unsafe{background:linear-gradient(135deg,#ff758f,#ef233c);color:white}
+.mapInfo{background:rgba(255,255,255,.11);border-radius:24px;padding:22px}
+.key{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.key span{padding:9px 12px;border-radius:999px;font-size:13px;font-weight:800}
+
+/* CHAT FLOAT */
+.chatBubble{
+  position:fixed;right:22px;bottom:22px;width:82px;height:82px;border-radius:50%;
+  background:linear-gradient(135deg,#7fffd4,#4cc9f0);display:flex;align-items:center;justify-content:center;
+  font-size:42px;box-shadow:0 20px 55px rgba(76,201,240,.45);cursor:pointer;z-index:20
+}
+.chatBubble:after{
+  content:"Always ready to help";position:absolute;right:88px;bottom:20px;width:170px;
+  background:white;color:#061826;padding:10px 13px;border-radius:16px;font-size:13px;font-weight:800
+}
+.chatWindow{
+  display:none;position:fixed;right:22px;bottom:118px;width:min(390px,92vw);height:520px;
+  background:#081225;border:1px solid rgba(127,255,212,.4);border-radius:28px;overflow:hidden;z-index:21;
+  box-shadow:0 25px 80px rgba(0,0,0,.55)
+}
+.chatHeader{padding:18px;background:linear-gradient(135deg,#0ea5a4,#2563eb);font-weight:900}
+.chatBody{height:390px;overflow-y:auto;padding:16px}
+.msg{padding:12px 14px;border-radius:16px;margin:10px 0;max-width:86%;line-height:1.45}
+.bot{background:rgba(127,255,212,.16)}
+.user{background:rgba(76,201,240,.24);margin-left:auto}
+.chatInput{display:flex;gap:8px;padding:12px;background:rgba(255,255,255,.06)}
+.chatInput input{flex:1;border:none;border-radius:14px;padding:12px;outline:none}
+.chatInput button{border:none;border-radius:14px;padding:12px 14px;background:#7fffd4;font-weight:900;cursor:pointer}
+
+footer{text-align:center;padding:35px;color:#bdefff}
+@media(max-width:800px){.mapWrap{grid-template-columns:1fr}.nav{flex-direction:column;gap:12px}.chatBubble:after{display:none}}
+</style>
+</head>
+
+<body>
+
+<section id="loginPage">
+  <div class="login-card">
+    <div style="font-size:58px">🔒</div>
+    <h1>HydrusTech</h1>
+    <p>AI-powered drought education, water prediction, interactive risk mapping, and HydrousBot AI guidance.</p>
+    <input placeholder="Username"/>
+    <input type="password" placeholder="Password"/>
+    <button onclick="login()">Unlock HydrusTech</button>
+    <p style="font-size:13px">Demo: type anything to enter</p>
+  </div>
+</section>
+
+<section id="homePage" class="hidden">
+  <div class="nav">
+    <div class="logo">💧 HydrusTech</div>
+    <button class="logout" onclick="logout()">Log Out</button>
+  </div>
+
+  <div class="hero">
+    <div class="badge">Water Intelligence + AI Assistant</div>
+    <h1>Predict. Visualize. Protect.</h1>
+    <p>HydrusTech turns California water data into drought education, clean data summaries, future prediction graphs, interactive risk maps, and instant answers from HydrousBot AI.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card" onclick="showPanel('droughts')"><div class="icon">🌵</div><h2>Learn about droughts</h2><p>A full article explaining drought causes, impacts, and why California water supply changes.</p></div>
+    <div class="card" onclick="showPanel('data')"><div class="icon">📥</div><h2>Data Input Layer</h2><p>Your snowpack, precipitation, and reservoir data shown simply and clearly.</p></div>
+    <div class="card" onclick="showPanel('map')"><div class="icon">🗺️</div><h2>Interactive Risk Map</h2><p>Click regions to see safe, risk, and unsafe water conditions.</p></div>
+    <div class="card" onclick="showPanel('prediction')"><div class="icon">📈</div><h2>Prediction Engine (WAI System)</h2><p>AI-style future supply graphs, drought warnings, and flood-risk signals.</p></div>
+    <div class="card" onclick="showPanel('help')"><div class="icon">🌱</div><h2>How you can help</h2><p>Personal and community actions to reduce water waste.</p></div>
+    <div class="card" onclick="openChat()"><div class="icon">🤖</div><h2>Talk with our chatbot: HydrousBot AI</h2><p>Ask questions about droughts, maps, predictions, and health impacts.</p></div>
+  </div>
+
+  <section id="droughts" class="panel">
+    <h2>🌵 Learn About Droughts</h2>
+    <p><b>A drought</b> is a long period of unusually low water availability. It can happen when a region receives less rain or snow than normal, when snowpack melts too early, or when reservoirs and groundwater are not refilled fast enough.</p>
+    <p>In California, drought is especially important because much of the state depends on mountain snowpack. Snowpack acts like a natural frozen reservoir. During spring and summer, it melts and feeds rivers, reservoirs, farms, cities, and ecosystems.</p>
+    <ul>
+      <li><b>Environmental impact:</b> dry soil, stressed plants, lower river flow, and increased wildfire risk.</li>
+      <li><b>Agricultural impact:</b> farmers may have less irrigation water, which can reduce crop yields.</li>
+      <li><b>Community impact:</b> cities may create water restrictions or ask residents to conserve more.</li>
+      <li><b>Health impact:</b> drought can worsen heat exposure, dehydration risk, air quality, and sanitation concerns.</li>
+    </ul>
+    <p>HydrusTech helps by turning water data into clear predictions, risk maps, and guidance so users can understand not just what is happening, but what may happen next.</p>
+  </section>
+
+  <section id="data" class="panel">
+    <h2>📥 Data Input Layer</h2>
+    <p>This layer collects the three main variables used by HydrusTech: <b>snowpack</b>, <b>precipitation</b>, and <b>reservoir storage</b>.</p>
+    <div class="stats">
+      <div class="stat"><strong id="avgSnow">--</strong><br>Avg Snowpack</div>
+      <div class="stat"><strong id="avgPrecip">--</strong><br>Avg Precipitation</div>
+      <div class="stat"><strong id="avgReservoir">--</strong><br>Avg Reservoir</div>
+      <div class="stat"><strong id="latestWAI">--</strong><br>Latest WAI</div>
+    </div>
+    <table id="dataTable"></table>
+  </section>
+
+  <section id="prediction" class="panel">
+    <h2>📈 Prediction Engine: WAI System</h2>
+    <p>HydrusTech calculates a <b>Water Availability Index</b>, or WAI. This combines snowpack, precipitation, and reservoir storage into one score from 0–100.</p>
+    <p><b>Formula:</b> WAI = 0.30(Snowpack) + 0.30(Precipitation) + 0.40(Reservoir)</p>
+    <div class="stats">
+      <div class="stat"><strong id="predCurrent">--</strong><br>Current Supply Index</div>
+      <div class="stat"><strong id="predFuture">--</strong><br>AI Future Estimate</div>
+      <div class="stat"><strong id="predRisk">--</strong><br>Risk Status</div>
+    </div>
+    <div class="chartBox"><canvas id="waiChart"></canvas></div>
+    <div class="chartBox"><canvas id="waterChart"></canvas></div>
+    <p id="riskText" style="margin-top:18px;font-weight:800;color:#7fffd4"></p>
+  </section>
+
+  <section id="map" class="panel">
+    <h2>🗺️ Interactive Risk Map</h2>
+    <p>This map uses WAI-inspired risk levels to classify regions. Click a region to see details.</p>
+    <div class="key">
+      <span class="safe">Safe</span><span class="watch">Under Risk</span><span class="unsafe">Unsafe</span>
+    </div>
+    <div class="mapWrap">
+      <div class="caMap">
+        <div class="region safe" onclick="mapInfo('Northern California',82,'Safe because reservoir levels and snow-fed supply are stronger.')">Northern California — Safe</div>
+        <div class="region safe" onclick="mapInfo('Sierra Nevada',88,'Safe because snowpack contribution is strongest here.')">Sierra Nevada — Safe</div>
+        <div class="region watch" onclick="mapInfo('Bay Area',58,'Under risk due to moderate supply and urban demand.')">Bay Area — Under Risk</div>
+        <div class="region watch" onclick="mapInfo('Tracy / Central Coast',52,'Under risk because water demand can rise during dry months.')">Tracy / Central Coast — Under Risk</div>
+        <div class="region unsafe" onclick="mapInfo('Central Valley',34,'Unsafe because agriculture demand is high and drought stress can spread quickly.')">Central Valley — Unsafe</div>
+        <div class="region unsafe" onclick="mapInfo('Southern California',38,'Unsafe because high population demand and dry climate increase water stress.')">Southern California — Unsafe</div>
+      </div>
+      <div class="mapInfo">
+        <h3 id="mapTitle">Click a region</h3>
+        <p id="mapDesc">The selected region’s risk explanation will appear here.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="help" class="panel">
+    <h2>🌱 How You Can Help</h2>
+    <ul>
+      <li>Take shorter showers and turn off water while brushing teeth.</li>
+      <li>Fix leaks quickly because small leaks waste gallons over time.</li>
+      <li>Use drought-resistant plants instead of water-heavy lawns.</li>
+      <li>Water plants early morning or evening to reduce evaporation.</li>
+      <li>Share drought awareness and use prediction tools like HydrusTech.</li>
+    </ul>
+  </section>
+
+  <footer>HydrusTech — smarter water, safer future.</footer>
+</section>
+
+<div class="chatBubble" onclick="openChat()">🤔</div>
+<div class="chatWindow" id="chatWindow">
+  <div class="chatHeader">🤖 HydrousBot AI — Always ready to help</div>
+  <div class="chatBody" id="chatBody">
+    <div class="msg bot">Hi! Ask me about droughts, WAI, predictions, maps, flooding risk, health effects, or how to save water.</div>
+  </div>
+  <div class="chatInput">
+    <input id="chatInput" placeholder="Ask HydrousBot AI..." onkeydown="if(event.key==='Enter')sendChat()"/>
+    <button onclick="sendChat()">Send</button>
+  </div>
+</div>
+
+<script>
+const data=[
+["12/1/25",65,105,72],["11/1/25",25,95,75],["10/1/25",8,85,78],["9/1/25",3,90,80],["8/1/25",5,95,83],["7/1/25",12,100,88],["6/1/25",40,105,92],["5/1/25",75,110,94],["4/1/25",110,105,90],["3/1/25",120,110,85],["2/1/25",105,115,80],["1/1/25",90,110,75],
+["12/1/24",60,95,70],["11/1/24",20,85,72],["10/1/24",6,80,75],["9/1/24",3,85,78],["8/1/24",5,90,80],["7/1/24",10,95,85],["6/1/24",35,100,88],["5/1/24",70,105,90],["4/1/24",95,100,88],["3/1/24",105,95,82],["2/1/24",100,90,78],["1/1/24",85,85,75],
+["12/1/23",75,120,80],["11/1/23",30,115,82],["10/1/23",10,110,85],["9/1/23",5,105,88],["8/1/23",6,100,90],["7/1/23",15,100,95],["6/1/23",50,110,98],["5/1/23",90,120,100],["4/1/23",150,130,100],["3/1/23",170,140,98],["2/1/23",160,150,95],["1/1/23",140,145,90],
+["12/1/22",50,85,65],["11/1/22",18,80,67],["10/1/22",5,75,70],["9/1/22",3,80,72],["8/1/22",5,85,75],["7/1/22",10,90,78],["6/1/22",30,85,80],["5/1/22",55,80,78],["4/1/22",70,75,75],["3/1/22",65,70,70],["2/1/22",60,65,68],["1/1/22",55,60,65],
+["12/1/21",45,75,60],["11/1/21",15,70,62],["10/1/21",4,65,65],["9/1/21",3,70,68],["8/1/21",5,75,70],["7/1/21",10,80,72],["6/1/21",25,75,75],["5/1/21",50,70,70],["4/1/21",65,65,68],["3/1/21",60,60,65],["2/1/21",55,55,63],["1/1/21",50,50,60],
+["12/1/20",55,80,65],["11/1/20",18,75,68],["10/1/20",5,70,70],["9/1/20",3,75,72],["8/1/20",5,80,75],["7/1/20",10,85,78],["6/1/20",30,80,80],["5/1/20",60,75,78],["4/1/20",80,70,75],["3/1/20",85,65,70],["2/1/20",80,60,68],["1/1/20",70,65,65],
+["12/1/19",65,95,70],["11/1/19",22,90,72],["10/1/19",7,85,75],["9/1/19",3,90,78],["8/1/19",5,95,80],["7/1/19",12,100,85],["6/1/19",45,105,88],["5/1/19",85,110,90],["4/1/19",120,115,88],["3/1/19",130,120,82],["2/1/19",125,115,78],["1/1/19",110,110,75],
+["12/1/18",60,90,68],["11/1/18",20,85,70],["10/1/18",6,80,72],["9/1/18",3,85,75],["8/1/18",5,90,78],["7/1/18",10,95,80],["6/1/18",35,90,82],["5/1/18",65,85,80],["4/1/18",90,80,78],["3/1/18",95,85,75],["2/1/18",90,80,72],["1/1/18",80,75,70],
+["12/1/17",60,100,75],["11/1/17",18,95,78],["10/1/17",4,90,80],["9/1/17",3,95,85],["8/1/17",5,100,90],["7/1/17",12,100,98],["6/1/17",45,105,100],["5/1/17",90,110,100],["4/1/17",140,120,95],["3/1/17",165,130,88],["2/1/17",150,140,78],["1/1/17",120,135,70],
+["12/1/16",55,95,63],["11/1/16",20,90,68],["10/1/16",5,85,72],["9/1/16",3,90,78],["8/1/16",5,95,82],["7/1/16",10,100,86],["6/1/16",40,105,88],["5/1/16",80,110,85],["4/1/16",105,105,78],["3/1/16",110,100,70],["2/1/16",95,105,62],["1/1/16",75,100,58]
+];
+
+function wai(r){return Math.round(.3*Math.min(r[1],100)+.3*Math.min(r[2],100)+.4*r[3])}
+function login(){loginPage.classList.add("hidden");homePage.classList.remove("hidden");init()}
+function logout(){homePage.classList.add("hidden");loginPage.classList.remove("hidden")}
+function showPanel(id){document.querySelectorAll(".panel").forEach(p=>p.style.display="none");document.getElementById(id).style.display="block";document.getElementById(id).scrollIntoView({behavior:"smooth"}); if(id==="prediction") setTimeout(drawCharts,100)}
+function openChat(){chatWindow.style.display=chatWindow.style.display==="block"?"none":"block"}
+function mapInfo(t,d){mapTitle.textContent=t;mapDesc.textContent=d}
+
+let made=false;
+function init(){
+  const avg=(i)=>Math.round(data.reduce((s,r)=>s+r[i],0)/data.length);
+  avgSnow.textContent=avg(1);avgPrecip.textContent=avg(2);avgReservoir.textContent=avg(3);latestWAI.textContent=wai(data[0]);
+  predCurrent.textContent=wai(data[0]);
+  predFuture.textContent=Math.max(0,wai(data[0])-8);
+  predRisk.textContent=wai(data[0])<40?"High Drought Risk":wai(data[0])<70?"Moderate Risk":"Stable";
+  riskText.textContent="AI-style warning: lowest drought risk appears after strong winter snowpack; higher drought risk appears in late summer/fall when snowpack drops. Flooding risk is highest when precipitation and snowpack are both high.";
+  let rows="<tr><th>Date</th><th>Snowpack</th><th>Precip</th><th>Reservoir</th><th>WAI</th></tr>";
+  data.slice(0,18).forEach(r=>rows+=`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${wai(r)}</td></tr>`);
+  dataTable.innerHTML=rows;
+}
+
+function drawCharts(){
+  if(made)return; made=true;
+  const ordered=[...data].reverse();
+  const labels=ordered.map(r=>r[0]);
+  const wais=ordered.map(wai);
+  const snow=ordered.map(r=>r[1]),precip=ordered.map(r=>r[2]),res=ordered.map(r=>r[3]);
+  const futureLabels=["1 mo future","2 mo future","3 mo future"];
+  const last=wais[wais.length-1];
+  labels.push(...futureLabels);wais.push(last-6,last-10,last-14);
+  new Chart(waiChart,{type:"line",data:{labels,datasets:[{label:"Water Availability Index + Future AI Estimate",data:wais,tension:.35,borderWidth:3}]},options:{plugins:{legend:{labels:{color:"white"}}},scales:{x:{ticks:{color:"white"}},y:{ticks:{color:"white"},min:0,max:100}}}});
+  new Chart(waterChart,{type:"line",data:{labels:ordered.map(r=>r[0]),datasets:[{label:"Snowpack",data:snow,borderWidth:2,tension:.35},{label:"Precipitation",data:precip,borderWidth:2,tension:.35},{label:"Reservoir",data:res,borderWidth:2,tension:.35}]},options:{plugins:{legend:{labels:{color:"white"}}},scales:{x:{ticks:{color:"white"}},y:{ticks:{color:"white"}}}}});
+}
+
+function sendChat(){
+  const input=chatInput.value.trim(); if(!input)return;
+  chatBody.innerHTML+=`<div class="msg user">${input}</div>`;
+  chatBody.innerHTML+=`<div class="msg bot">${botReply(input)}</div>`;
+  chatInput.value="";chatBody.scrollTop=chatBody.scrollHeight;
+}
+function botReply(q){
+  q=q.toLowerCase();
+  if(q.includes("wai"))return "WAI means Water Availability Index. HydrusTech calculates it using snowpack, precipitation, and reservoir storage. Higher WAI = safer water supply.";
+  if(q.includes("drought"))return "Drought happens when water supply stays below normal for a long time. Low snowpack, low precipitation, and declining reservoirs increase drought risk.";
+  if(q.includes("flood"))return "Flood risk is more likely when precipitation is very high and snowpack is also high, because rapid snowmelt can send extra water into rivers and reservoirs.";
+  if(q.includes("map")||q.includes("safe")||q.includes("unsafe"))return "The map shows regions as Safe, Under Risk, or Unsafe. Unsafe areas usually have higher demand, lower supply, or stronger drought stress.";
+  if(q.includes("health")||q.includes("dehydration"))return "Water shortages can increase dehydration and heat illness risk. Dehydration lowers blood volume, making the heart and kidneys work harder.";
+  if(q.includes("help")||q.includes("save"))return "You can help by shortening showers, fixing leaks, limiting lawn watering, using drought-resistant plants, and spreading awareness.";
+  return "I can help with droughts, WAI, future predictions, flooding risk, the risk map, health effects, and water conservation.";
+}
+</script>
+</body>
+</html>
